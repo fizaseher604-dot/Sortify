@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sortify | Algorithm Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="complexity.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">S</span>
+            <span>Sortify</span>
+        </div>
+
+        <div class="nav-heading">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="#visualizer" class="nav-link">
+                <span>▥</span> Visualizer
+            </a>
+            <a href="#performance" class="nav-link">
+                <span>◈</span> Performance
+            </a>
+            <a href="#algorithms" class="nav-link">
+                <span>▤</span> Algorithms
+            </a>
+        </nav>
+
+        <!-- Sidebar Bottom: Help Card Removed -->
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">S</div>
+                <div>
+                    <h4>Student</h4>
+                    <p>Algorithm Explorer</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Dashboard -->
+        <header class="topbar" id="dashboard">
+            <div>
+                <p class="breadcrumb">MAIN MENU / DASHBOARD</p>
+                <h2>Dashboard</h2>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status">● System Ready</span>
+                <button class="theme-button" id="themeToggle">☾</button>
+            </div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div>
+                <p class="eyebrow">ALGORITHM INTELLIGENCE PLATFORM</p>
+                <h1>Explore. Visualize. <span>Analyze.</span></h1>
+                <p class="welcome-text">
+                    Understand sorting algorithms through interactive
+                    visualizations and performance analysis.
+                </p>
+
+                <button class="primary-button" id="exploreBtn">
+                    Explore Visualizer <span>→</span>
+                </button>
+            </div>
+
+            <div class="welcome-art">
+                <div class="art-circle">
+                    <span>01</span>
+                    <span>10</span>
+                    <span>05</span>
+                    <span>08</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">⌘</div>
+                <p>Algorithms</p>
+                <h2>05</h2>
+                <span>Available sorting methods</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">↔</div>
+                <p>Comparisons</p>
+                <h2 id="comparisonCount">0</h2>
+                <span>Total comparisons</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">⇄</div>
+                <p>Swaps</p>
+                <h2 id="swapCount">0</h2>
+                <span>Total swaps</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">◷</div>
+                <p>Execution Time</p>
+                <h2 id="executionTime">0 ms</h2>
+                <span>Sorting duration</span>
+            </div>
+
+        </section>
+
+        <!-- Sorting Visualizer -->
+        <section class="visualizer-section" id="visualizer">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">INTERACTIVE LAB</p>
+                    <h2>Sorting Visualizer</h2>
+                </div>
+                <span class="live-badge">● LIVE LAB</span>
+            </div>
+
+            <div class="control-panel">
+
+                <div class="control-group">
+                    <label for="algorithmSelect">Select Algorithm</label>
+
+                    <select id="algorithmSelect">
+                        <option value="bubble">Bubble Sort</option>
+                        <option value="selection">Selection Sort</option>
+                        <option value="insertion">Insertion Sort</option>
+                        <option value="merge">Merge Sort</option>
+                        <option value="quick">Quick Sort</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="arraySize">Array Size</label>
+
+                    <input type="range" id="arraySize"
+                           min="5" max="50" value="20">
+
+                    <span id="arraySizeValue">20 Elements</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="speedControl">Animation Speed</label>
+
+                    <select id="speedControl">
+                        <option value="slow">Slow</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="fast">Fast</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Manual Input -->
+            <div class="manual-input-group">
+
+                <label for="manualArrayInput">
+                    Enter Your Own Numbers
+                </label>
+
+                <div class="manual-input-row">
+                    <input
+                        type="text"
+                        id="manualArrayInput"
+                        placeholder="Example: 50, 20, 40, 10, 30"
+                    >
+
+                    <button class="secondary-button" id="useArrayBtn">
+                        Use My Numbers
+                    </button>
+                </div>
+
+                <p class="input-hint">
+                    Enter numbers separated by commas or spaces.
+                </p>
+
+            </div>
+
+            <!-- Array Toolbar -->
+            <div class="array-toolbar">
+
+                <button class="secondary-button" id="generateBtn">
+                    ↻ Generate Random Array
+                </button>
+
+                <div class="legend">
+                    <span><i class="dot default-dot"></i> Unsorted</span>
+                    <span><i class="dot compare-dot"></i> Comparing</span>
+                    <span><i class="dot sorted-dot"></i> Sorted</span>
+                </div>
+
+            </div>
+
+            <!-- Bars -->
+            <div class="bars-container" id="barsContainer">
+            </div>
+
+            <!-- Sorted Output -->
+            <div class="sorted-output" id="sortedOutput">
+                <h3>Sorted Output</h3>
+                <p id="sortedNumbers">
+                    Your sorted numbers will appear here.
+                </p>
+            </div>
+
+            <!-- Sorting Buttons -->
+            <div class="visualizer-controls">
+
+                <button class="primary-button" id="startBtn">
+                    ▶ Start Sorting
+                </button>
+
+                <button class="secondary-button" id="pauseBtn">
+                    Ⅱ Pause
+                </button>
+
+                <button class="secondary-button" id="resetBtn">
+                    ↺ Reset
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Performance Section -->
+        <section class="algorithm-section" id="performance">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">RESULTS & ANALYSIS</p>
+                    <h2>Performance Analysis</h2>
+                    <p class="welcome-text">
+                        Monitor sorting performance and compare all five algorithms.
+                    </p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">↔</div>
+                    <p>Comparisons</p>
+                    <h2 id="performanceComparisons">0</h2>
+                    <span>Elements compared</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">⇄</div>
+                    <p>Swaps / Operations</p>
+                    <h2 id="performanceSwaps">0</h2>
+                    <span>Sorting operations</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Execution Time</p>
+                    <h2 id="performanceTime">0 ms</h2>
+                    <span>Backend sorting duration</span>
+                </div>
+
+            </div>
+
+            <div class="algorithm-card comparison-card">
+                <h3>Compare All Algorithms</h3>
+
+                <p>
+                    Compare all five sorting algorithms using the same input array.
+                </p>
+
+                <button class="primary-button" id="compareAllBtn">
+                    Compare All Algorithms
+                </button>
+
+                <p id="comparisonStatus" class="input-hint">
+                    Generate an array or enter your own numbers, then start comparison.
+                </p>
+
+                <div class="comparison-table-wrapper">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Comparisons</th>
+                                <th>Swaps / Operations</th>
+                                <th>Execution Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="comparisonTableBody">
+                            <tr>
+                                <td colspan="4">
+                                    No comparison performed yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="bestAlgorithm" class="best-algorithm"></div>
+            </div>
+
+            <div class="algorithm-card">
+                <h3>Performance Information</h3>
+                <p>
+                    Comparisons show how many times elements are checked.
+                    Swaps / operations show the number of position changes
+                    or data-writing operations. Execution time measures
+                    the C++ backend sorting duration.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Algorithm Overview and Complexity -->
+        <section class="algorithm-section" id="algorithms">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">LEARN & ANALYZE</p>
+                    <h2>Algorithm Overview</h2>
+                    <p class="complexity-intro">
+                        Understand how each sorting algorithm performs
+                        in different situations.
+                    </p>
+                </div>
+            </div>
+
+            <div class="algorithm-grid complexity-grid">
+
+                <!-- Bubble Sort -->
+                <div class="algorithm-card complexity-card">
+                    <span class="algorithm-number">01</span>
+                    <h3>Bubble Sort</h3>
+                    <p>
+                        Repeatedly compares adjacent elements and swaps
+                        them when they are in the wrong order.
+                    </p>
+
+                    <div class="complexity">Time: O(n²)</div>
+
+                    <div class="complexity-details">
+                        <h4>Time Complexity</h4>
+
+                        <div class="complexity-row">
+                            <span>Best Case</span>
+                            <strong>O(n²)</strong>
+                        </div>
+
+                        <div class="complexity-row">
+                            <span>Average Case</span>
+                            <strong>O(n²)</strong>
+                        </div>
+
+                        <div class="complexity-row">
+                            <span>Worst Case</span>
+                            <strong>O(n²)</strong>
+                        </div>
+
+                        <div class="complexity-row space-row">
+                            <span>Space Complexity</span>
+                            <strong>O(1)</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selection Sort -->
+                <div class="algorithm-card complexity-card">
+                    <span class="algorithm-number">02</span>
+                    <h3>Selection Sort</h3>
+                    <p>
+                        Finds the smallest element and places it
+                        in its correct position.
+                    </p>
+
+                    <div class="complexity">Time: O(n²)</div>
+
+                    <div class="complexity-details">
+                        <h4>Time Complexity</h4>
+
+                        <div class="complexity-row">
+                            <span>Best Case</span>
+                            <strong>O(n²)</strong>
+                        </div>
+
+                        <div class="complexity-row">
+                            <span>Average Case</span>
+                            <strong>O(n²)</strong>
+                        </div>
+
+                        <div class="complexity-row">
+                            <span>Worst Case</span>
+                            <strong>O(n²)</strong>
+                        </div>
+
+                        <div class="complexity-row space-row">
+                            <span>Space Complexity</span>
+                            <strong>O(1)</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Insertion Sort -->
+                <div class="algorithm-card complexity-card">
+                    <span class="algorithm-number">03</span>
+                    <h3>Insertion Sort</h3>
+                    <p>
+                        Builds a sorted array by inserting each element
+                        into its correct position.
+                    </p>
+
+                    <div class="complexity">Time: O(n²)</div>
+
+                    <div class="complexity-details">
+                        <h4>Time Complexity</h4>
+
+                        <div class="complexity-row">
+                            <span>Best Case</span>
+                            <strong>O(n)</strong>
+                        </div>
+
+                        <div class="complexity-row">
+                            <span>Average Case</span>
+                            <strong>O(n²)</strong>
+                        </div>
+
+                        <div class="complexity-row">
+                            <span>Worst Case</span>
+                            <strong>O(n²)</strong>
+                        </div>
+
+                        <div class="complexity-row space-row">
+                            <span>Space Complexity</span>
+                            <strong>O(1)</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Merge Sort -->
+                <div class="algorithm-card complexity-card">
+                    <span class="algorithm-number">04</span>
+                    <h3>Merge Sort</h3>
+                    <p>
+                        Divides the array into smaller parts and
+                        merges them in sorted order.
+                    </p>
+
+                    <div class="complexity">Time: O(n log n)</div>
+
+                    <div class="complexity-details">
+                        <h4>Time Complexity</h4>
+
+                        <div class="complexity-row">
+                            <span>Best Case</span>
+                            <strong>O(n log n)</strong>
+                        </div>
+
+                        <div class="complexity-row">
+                            <span>Average Case</span>
+                            <strong>O(n log n)</strong>
+                        </div>
+
+                        <div class="complexity-row">
+                            <span>Worst Case</span>
+                            <strong>O(n log n)</strong>
+                        </div>
+
+                        <div class="complexity-row space-row">
+                            <span>Space Complexity</span>
+                            <strong>O(n)</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Sort -->
+                <div class="algorithm-card complexity-card">
+                    <span class="algorithm-number">05</span>
+                    <h3>Quick Sort</h3>
+                    <p>
+                        Selects a pivot and partitions the array
+                        into smaller sections.
+                    </p>
+
+                    <div class="complexity">Time: O(n log n)</div>
+
+                    <div class="complexity-details">
+                        <h4>Time Complexity</h4>
+
+                        <div class="complexity-row">
+                            <span>Best Case</span>
+                            <strong>O(n log n)</strong>
+                        </div>
+
+                        <div class="complexity-row">
+                            <span>Average Case</span>
+                            <strong>O(n log n)</strong>
+                        </div>
+
+                        <div class="complexity-row">
+                            <span>Worst Case</span>
+                            <strong>O(n²)</strong>
+                        </div>
+
+                        <div class="complexity-row space-row">
+                            <span>Space Complexity</span>
+                            <strong>O(log n) avg.</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Complexity Explanation -->
+            <div class="complexity-guide">
+                <h3>What Do These Complexities Mean?</h3>
+
+                <div class="guide-grid">
+                    <div>
+                        <span class="guide-symbol">⏱</span>
+                        <h4>Time Complexity</h4>
+                        <p>
+                            Describes how the running time of an algorithm
+                            grows as the input size increases.
+                        </p>
+                    </div>
+
+                    <div>
+                        <span class="guide-symbol">▣</span>
+                        <h4>Space Complexity</h4>
+                        <p>
+                            Describes how much extra memory an algorithm
+                            needs while sorting.
+                        </p>
+                    </div>
+
+                    <div>
+                        <span class="guide-symbol">↗</span>
+                        <h4>Best, Average & Worst</h4>
+                        <p>
+                            These describe algorithm performance with
+                            favorable, typical and unfavorable inputs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>
+                © 2026 Sortify — Algorithm Visualizer & Performance Analyzer
+            </p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+<!-- Sidebar Navigation -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+
+            navLinks.forEach(function (item) {
+                item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+        });
+    });
+
+    const exploreBtn = document.getElementById("exploreBtn");
+
+    if (exploreBtn) {
+        exploreBtn.addEventListener("click", function () {
+            document.getElementById("visualizer").scrollIntoView({
+                behavior: "smooth"
+            });
+        });
+    }
+
+});
+</script>
+
+<script src="step-controls.js"></script>
+<script src="complexity-visual.js"></script>
+<script src="race-mode.js"></script>
+<script src="student-profile.js"></script>
+<script src="ask-sortify.js"></script>
+
+</body>
+</html>

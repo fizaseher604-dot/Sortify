@@ -1,0 +1,404 @@
+
+/* =========================================
+   SORTIFY - PREMIUM COMPLEXITY DESIGN
+========================================= */
+
+.complexity-intro {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 10px;
+}
+
+/* CARDS GRID */
+
+.complexity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* MAIN CARD */
+
+.complexity-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(121, 103, 255, 0.16),
+            transparent 42%
+        ),
+        linear-gradient(
+            145deg,
+            var(--card-light),
+            var(--card)
+        );
+    border: 1px solid rgba(151, 130, 255, 0.14);
+    border-radius: 19px;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* TOP ACCENT */
+
+.complexity-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        #7967ff,
+        #54a5ff,
+        #35d6a0
+    );
+    opacity: 0.8;
+}
+
+.complexity-card::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 150px;
+    height: 150px;
+    right: -75px;
+    top: -75px;
+    border-radius: 50%;
+    background: rgba(121, 103, 255, 0.08);
+    filter: blur(10px);
+}
+
+.complexity-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(163, 151, 255, 0.55);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22),
+                0 0 25px rgba(121, 103, 255, 0.09);
+}
+
+/* CARD NUMBER */
+
+.complexity-card .algorithm-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(121, 103, 255, 0.16);
+    border: 1px solid rgba(163, 151, 255, 0.2);
+    color: #b8adff;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* CARD TITLE */
+
+.complexity-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 19px 0 10px;
+    letter-spacing: -0.3px;
+}
+
+.complexity-card > p {
+    min-height: 57px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* MAIN TIME BADGE */
+
+.complexity-card > .complexity {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    margin-top: 19px;
+    padding: 9px 13px;
+    background: linear-gradient(
+        135deg,
+        rgba(121, 103, 255, 0.2),
+        rgba(84, 165, 255, 0.1)
+    );
+    border: 1px solid rgba(151, 130, 255, 0.2);
+    border-radius: 9px;
+    color: #b9adff;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* COMPLEXITY DETAILS */
+
+.complexity-details {
+    margin-top: 22px;
+    padding: 17px;
+    background: rgba(8, 13, 28, 0.35);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.complexity-details h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.complexity-details h4::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    box-shadow: 0 0 10px var(--primary);
+}
+
+/* COMPLEXITY ROWS */
+
+.complexity-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+.complexity-row span {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.complexity-row strong {
+    min-width: 76px;
+    text-align: center;
+    padding: 6px 9px;
+    border-radius: 7px;
+    background: rgba(84, 165, 255, 0.12);
+    color: #75baff;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* SPACE COMPLEXITY */
+
+.complexity-row.space-row {
+    margin-top: 8px;
+    padding: 13px 10px;
+    background: rgba(53, 214, 160, 0.08);
+    border: 1px solid rgba(53, 214, 160, 0.15);
+    border-radius: 9px;
+}
+
+.complexity-row.space-row span {
+    color: #73dcb7;
+    font-weight: 600;
+}
+
+.complexity-row.space-row strong {
+    background: rgba(53, 214, 160, 0.15);
+    color: #53e0b0;
+}
+
+/* COMPLEXITY GUIDE */
+
+.complexity-guide {
+    position: relative;
+    margin-top: 28px;
+    padding: 30px;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(121, 103, 255, 0.17),
+            transparent 40%
+        ),
+        var(--card);
+    border: 1px solid rgba(151, 130, 255, 0.18);
+    border-radius: 19px;
+}
+
+.complexity-guide > h3 {
+    font-size: 17px;
+    margin-bottom: 24px;
+    font-weight: 700;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.guide-grid > div {
+    padding: 22px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: 0.3s ease;
+}
+
+.guide-grid > div:hover {
+    transform: translateY(-5px);
+    background: rgba(121, 103, 255, 0.09);
+    border-color: rgba(163, 151, 255, 0.3);
+}
+
+.guide-symbol {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 17px;
+    border-radius: 12px;
+    background: rgba(121, 103, 255, 0.17);
+    color: #b5aaff;
+    font-size: 20px;
+}
+
+.guide-grid h4 {
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.guide-grid p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+/* LIGHT MODE */
+
+body.light-mode .complexity-card {
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(121, 103, 255, 0.09),
+            transparent 45%
+        ),
+        #ffffff;
+    border-color: rgba(121, 103, 255, 0.16);
+    box-shadow: 0 8px 25px rgba(24, 38, 75, 0.05);
+}
+
+body.light-mode .complexity-card:hover {
+    box-shadow: 0 15px 35px rgba(24, 38, 75, 0.11);
+}
+
+body.light-mode .complexity-details {
+    background: #f7f8ff;
+    border-color: rgba(24, 38, 75, 0.09);
+}
+
+body.light-mode .complexity-details h4 {
+    color: #293452;
+}
+
+body.light-mode .complexity-row {
+    border-bottom-color: rgba(24, 38, 75, 0.08);
+}
+
+body.light-mode .complexity-row strong {
+    background: rgba(84, 165, 255, 0.1);
+    color: #287bc4;
+}
+
+body.light-mode .complexity-row.space-row {
+    background: #edfaf5;
+    border-color: rgba(53, 180, 135, 0.18);
+}
+
+body.light-mode .complexity-row.space-row span,
+body.light-mode .complexity-row.space-row strong {
+    color: #168a68;
+}
+
+body.light-mode .complexity-guide {
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(121, 103, 255, 0.08),
+            transparent 45%
+        ),
+        #ffffff;
+}
+
+body.light-mode .guide-grid > div {
+    background: #f7f8ff;
+    border-color: rgba(24, 38, 75, 0.08);
+}
+
+body.light-mode .guide-grid h4 {
+    color: #293452;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .complexity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .guide-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .complexity-guide {
+        padding: 22px;
+    }
+
+    .guide-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .complexity-card {
+        padding: 21px;
+    }
+}
+
+@media (max-width: 480px) {
+    .complexity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .complexity-card > p {
+        min-height: auto;
+    }
+
+    .complexity-guide {
+        padding: 17px;
+    }
+
+    .complexity-guide > h3 {
+        font-size: 15px;
+    }
+
+    .guide-grid > div {
+        padding: 17px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .complexity-card,
+    .guide-grid > div {
+        transition: none;
+    }
+}
